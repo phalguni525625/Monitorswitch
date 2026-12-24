@@ -296,4 +296,18 @@ public class MainForm : Form
         _trayIcon.Dispose();
         base.OnFormClosed(e);
     }
+
+    /// <summary>
+    /// Releases all resources used by the form.
+    /// </summary>
+    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _trayIcon.Visible = false;
+            _trayIcon.Dispose();
+        }
+        base.Dispose(disposing);
+    }
 }

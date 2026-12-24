@@ -29,3 +29,4 @@ MonitorKey.Tests/obj/
 
 # User settings (local only)
 **/user_settings.json
+publish/
