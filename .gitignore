@@ -1,0 +1,31 @@
+# Build outputs
+/bin/
+/obj/
+
+# Visual Studio
+*.sln
+*.suo
+*.user
+
+# User-specific files
+*.jsproj.user
+*.tmf
+
+# NuGet packages
+/packages
+
+# Visual Studio cache
+.vs/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# MonitorKey specific
+MonitorKey.App/bin/
+MonitorKey.App/obj/
+MonitorKey.Tests/bin/
+MonitorKey.Tests/obj/
+
+# User settings (local only)
+**/user_settings.json
