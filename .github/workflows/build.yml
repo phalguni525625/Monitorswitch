@@ -1,0 +1,44 @@
+name: Build and Test MonitorKey
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |8.0
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build solution
+        run: dotnet build MonitorKey.sln --configuration Release
+
+      - name: Run tests
+        run: dotnet test MonitorKey.sln --configuration Release --verbosity normal
+
+      - name: Publish package
+        run: |
+          mkdir -p monitorkey-release
+          dotnet publish MonitorKey.App/MonitorKey.App.csproj -c Release -o monitorkey-release
+          # Create ZIP package
+          cd monitorkey-release
+          Compress-Archive -Path *.* -DestinationPath ..\..\MonitorKey.zip
+          cd ..
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MonitorKey-release
+          path: MonitorKey.zip

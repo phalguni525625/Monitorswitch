@@ -11,6 +11,9 @@ static class Program
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+        
+        // Create the main form which will initialize the tray icon and then hide
+        using var mainForm = new MainForm();
+        Application.Run(mainForm);
+    }
 }
